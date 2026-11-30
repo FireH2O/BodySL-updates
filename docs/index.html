@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>BodySL: make mesh Bodies and Heads for Second Life</title>
+<meta name="description" content="BodySL is a character-creation app for Second Life Creators. Shape a Body and Head with Sliders, give them a Skin, test them, and export everything the Second Life uploader needs.">
+<meta property="og:title" content="BodySL">
+<meta property="og:description" content="Make your own rigged mesh Bodies and Heads for Second Life.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+:root {
+  /* The app's own colours (bodysl/app/theme.py). */
+  --bg0: #0e1015; --bg1: #15181e; --bg2: #1c2028; --bg3: #252a35; --line: #2a303b;
+  --text: #e6e8ec; --dim: #a0a7b3; --faint: #69707c;
+  --accent: #4fd1ff; --accent-soft: #1f4f63; --accent-hover: #7fdfff; --amber: #ffb000;
+  --on-accent: #06202b;
+  --wrap: 1120px;
+  --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg0); color: var(--text);
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", "Noto Sans", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { color: var(--accent-hover); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+
+/* Top bar */
+.top { border-bottom: 1px solid var(--line); background: var(--bg1); }
+.top .wrap { display: flex; align-items: center; gap: 28px; height: 60px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; font-size: 19px; letter-spacing: .2px; }
+.brand img { width: 30px; height: 30px; }
+.top nav { display: flex; gap: 22px; margin-left: auto; }
+.top nav a { color: var(--dim); text-decoration: none; font-size: 15px; }
+.top nav a:hover { color: var(--text); }
+.top .btn { padding: 8px 14px; font-size: 14px; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px; background: var(--accent); color: var(--on-accent);
+  font-weight: 650; text-decoration: none; border-radius: 10px; padding: 15px 24px; font-size: 18px;
+  transition: background .15s;
+}
+.btn:hover { background: var(--accent-hover); color: var(--on-accent); }
+.btn svg { width: 20px; height: 20px; flex: none; }
+
+/* Hero */
+.hero { position: relative; overflow: hidden; padding: 72px 0 0; text-align: center; }
+.hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(55% 420px at 50% 0, rgba(79, 209, 255, .13), transparent 70%);
+}
+.hero .wrap { position: relative; }
+.eyebrow { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 8px 10px; align-items: center; color: var(--accent); font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.chip { color: var(--amber); border: 1px solid rgba(255, 176, 0, .45); border-radius: 999px; padding: 1px 10px; font-size: 12px; letter-spacing: .04em; }
+.hero h1 { font-size: clamp(2.1rem, 5.4vw, 3.7rem); font-weight: 750; letter-spacing: -.02em; max-width: 17ch; margin: 18px auto 0; }
+.hero .lead { color: var(--dim); font-size: clamp(1.05rem, 1.6vw, 1.25rem); max-width: 60ch; margin: 22px auto 0; }
+.get { margin-top: 34px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.meta { color: var(--dim); font-size: 15px; font-variant-numeric: tabular-nums; }
+.meta a { color: var(--dim); }
+.meta a:hover { color: var(--text); }
+.new { color: var(--dim); font-size: 15px; max-width: 62ch; }
+.new b { color: var(--text); font-weight: 600; }
+.hero .shot { margin: 56px auto 0; max-width: 1040px; }
+
+/* Screenshots */
+.shot { margin: 0; }
+.shot a { display: block; }
+.shot img { width: 100%; border: 1px solid var(--line); border-radius: 10px; background: var(--bg1); box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .9), 0 0 0 1px rgba(79, 209, 255, .04); }
+.shot figcaption { color: var(--faint); font-size: 14px; margin-top: 10px; text-align: center; }
+
+/* Sections */
+section { padding: 88px 0 0; }
+.kicker { color: var(--accent); font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+h2 { font-size: clamp(1.6rem, 3.2vw, 2.3rem); font-weight: 700; letter-spacing: -.01em; margin-top: 8px; }
+.sub { color: var(--dim); max-width: 64ch; margin-top: 14px; }
+
+.row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: center; margin-top: 72px; }
+.row.flip > .words { order: 2; }
+.row h3 { font-size: 1.55rem; font-weight: 700; }
+.row .ws { color: var(--accent); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 8px; }
+.row p { color: var(--dim); margin-top: 12px; }
+.row ul { margin: 16px 0 0; padding: 0; list-style: none; }
+.row li { position: relative; padding-left: 22px; margin-top: 9px; }
+.row li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 8px; height: 8px; border-radius: 50%; border: 2px solid var(--accent); }
+
+/* The export folder */
+.folder { background: var(--bg1); border: 1px solid var(--line); border-radius: 10px; padding: 8px 0; font-size: 15px; }
+.folder .name { font-family: var(--mono); color: var(--text); padding: 10px 20px 12px; border-bottom: 1px solid var(--line); font-size: 14px; }
+.folder dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; }
+.folder dt, .folder dd { margin: 0; padding: 9px 20px; border-bottom: 1px solid var(--line); }
+.folder dt { font-family: var(--mono); font-size: 14px; color: var(--accent); padding-right: 6px; }
+.folder dd { color: var(--dim); }
+.folder dt:last-of-type, .folder dd:last-of-type { border-bottom: 0; }
+
+/* Cards */
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 72px; }
+.card { background: var(--bg1); border: 1px solid var(--line); border-radius: 10px; padding: 24px; }
+.card h3 { font-size: 1.1rem; font-weight: 650; }
+.card p { color: var(--dim); margin-top: 10px; font-size: 16px; }
+
+/* What you need */
+.need { margin: 36px 0 0; display: grid; grid-template-columns: 180px 1fr; border-top: 1px solid var(--line); }
+.need dt, .need dd { margin: 0; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.need dt { font-weight: 600; }
+.need dd { color: var(--dim); }
+.need dd b { color: var(--text); font-weight: 600; }
+
+/* Install */
+.install { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; margin-top: 36px; align-items: start; }
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; }
+.steps li { counter-increment: s; position: relative; padding: 0 0 22px 52px; color: var(--dim); }
+.steps li b { color: var(--text); font-weight: 600; }
+.steps li::before {
+  content: counter(s); position: absolute; left: 0; top: -2px; width: 34px; height: 34px; border-radius: 50%;
+  background: var(--accent-soft); color: var(--accent); font-weight: 700; display: grid; place-items: center; font-size: 15px;
+}
+.box { background: var(--bg1); border: 1px solid var(--line); border-radius: 10px; padding: 22px 24px; }
+.box + .box { margin-top: 18px; }
+.box h3 { font-size: 1.05rem; font-weight: 650; }
+.box p { color: var(--dim); margin-top: 8px; font-size: 16px; }
+.box.note { border-left: 3px solid var(--amber); }
+.box ul { margin: 10px 0 0; padding-left: 20px; color: var(--dim); font-size: 16px; }
+.box li { margin-top: 6px; }
+code, .hash { font-family: var(--mono); font-size: 13.5px; }
+code { background: var(--bg2); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; color: var(--text); }
+.hash { display: block; margin-top: 10px; background: var(--bg2); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; color: var(--text); overflow-wrap: anywhere; user-select: all; }
+
+/* Foot */
+footer { margin-top: 104px; border-top: 1px solid var(--line); background: var(--bg1); padding: 44px 0 56px; color: var(--dim); font-size: 15px; }
+footer h3 { color: var(--text); font-size: 15px; font-weight: 650; margin-bottom: 10px; }
+footer .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; }
+footer p + p { margin-top: 10px; }
+footer .small { margin-top: 36px; color: var(--faint); font-size: 14px; }
+
+@media (max-width: 880px) {
+  .row, .install, footer .cols { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .row.flip > .words { order: 0; }
+  .row { margin-top: 56px; }
+  .cards { grid-template-columns: minmax(0, 1fr); margin-top: 56px; }
+  section { padding-top: 64px; }
+  .hero { padding-top: 48px; }
+}
+@media (max-width: 620px) {
+  body { font-size: 16px; }
+  .wrap { padding: 0 16px; }
+  .top nav { display: none; }
+  .top .btn { margin-left: auto; }
+  .need { grid-template-columns: minmax(0, 1fr); }
+  .need dt { border-bottom: 0; padding-bottom: 0; }
+  .need dd { padding-top: 4px; }
+  .folder dl { grid-template-columns: minmax(0, 1fr); }
+  .folder dt { border-bottom: 0; padding-bottom: 0; }
+  .folder dd { padding-top: 2px; }
+  .btn { width: 100%; justify-content: center; }
+  .top .btn { width: auto; }
+  .get { align-items: stretch; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="icon.png" alt="" width="30" height="30">BodySL</a>
+    <nav aria-label="On this page">
+      <a href="#workspaces">What it does</a>
+      <a href="#need">What you need</a>
+      <a href="#install">Install</a>
+    </nav>
+    <a class="btn" data-dl href="https://github.com/FireH2O/BodySL-updates/releases/download/v0.1.1/BodySL-Setup-0.1.1.exe">Download</a>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow">For Second Life Creators <span class="chip">Early release</span></div>
+    <h1>Make your own mesh Bodies and Heads for Second Life</h1>
+    <p class="lead">Shape them with Sliders, give them a Skin, test them in poses and with clothes, then export
+      everything the Second Life uploader needs. It all runs on your own computer.</p>
+    <div class="get">
+      <a class="btn" data-dl href="https://github.com/FireH2O/BodySL-updates/releases/download/v0.1.1/BodySL-Setup-0.1.1.exe">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 9 10 13.5 14.5 9M4 17h12"/></svg>
+        Download for Windows
+      </a>
+      <p class="meta">Version <span data-version>0.1.1</span><span data-size-wrap> · <span data-size>49.5 MB</span></span><span data-date></span> · 64-bit Windows ·
+        <a href="https://github.com/FireH2O/BodySL-updates/releases">all versions</a></p>
+      <p class="new" id="new"><b>New in <span data-version>0.1.1</span>:</b> <span id="notes">Sculpt your own Custom Sliders in the Shape Workspace: six brushes, Mirror, a mask, and Freeze to Slider.</span></p>
+    </div>
+    <figure class="shot">
+      <img src="img/skin_hair.png" width="1400" height="840" alt="The BodySL window in the Skin Workspace: a Head with eyebrows, stubble and lip colour, the Skin Layers on the left and the layer's settings on the right">
+    </figure>
+  </div>
+</div>
+
+<section id="workspaces">
+  <div class="wrap">
+    <div class="kicker">What it does</div>
+    <h2>Four Workspaces, from a Stock Base to the upload folder</h2>
+    <p class="sub">Every Body and Head starts from a Stock Base that is already rigged to Second Life's Bento
+      skeleton and within Second Life's limits. You make a Body, a Head, or a Body Set: both together, with the
+      Neck Seam between them kept matched.</p>
+
+    <div class="row">
+      <div class="words">
+        <div class="ws">Shape</div>
+        <h3>Shape it with Sliders</h3>
+        <p>Pick a Category, or click its Region on the model, and move the Sliders. There are two Stock Bodies,
+          Feminine and Masculine, and one Stock Head.</p>
+        <ul>
+          <li>Baked Sliders are part of the mesh. Live Sliders are Second Life's own shape sliders, so a Resident
+            can still change them.</li>
+          <li>Three Foot Variants for every Body: Flat, Mid and High.</li>
+          <li>Sculpt your own Custom Sliders: six brushes, Mirror, a mask, and Freeze to Slider.</li>
+          <li>Keep what you like as Looks and Part Presets.</li>
+        </ul>
+      </div>
+      <figure class="shot">
+        <a href="img/shape_sculpt.png" title="Open the picture at full size"><img src="img/shape_sculpt.png" width="1400" height="840" loading="lazy" alt="The Shape Workspace while sculpting a Custom Slider on the Head: the brush ring on one cheek and its mirror twin on the other"></a>
+        <figcaption>Sculpting a Custom Slider on the Head, with Mirror on</figcaption>
+      </figure>
+    </div>
+
+    <div class="row flip">
+      <div class="words">
+        <div class="ws">Skin</div>
+        <h3>Build the Skin in layers</h3>
+        <p>A Skin is a stack of Skin Layers. Add one from its presets, change its settings, and paint where it
+          shows.</p>
+        <ul>
+          <li>Six Layer Types: Base Tone, Detail, Makeup, Paint, Image and Hair.</li>
+          <li>40 Base Tone Swatches, from Porcelain to Espresso.</li>
+          <li>Paint on the model itself: a scar, a birthmark, a tattoo.</li>
+          <li>Hair for eyebrows, stubble and the body, with a Comb for its direction.</li>
+          <li>Two Skin Outputs: Bakes on Mesh and PBR.</li>
+        </ul>
+      </div>
+      <figure class="shot">
+        <a href="img/skin_workspace.png" title="Open the picture at full size"><img src="img/skin_workspace.png" width="1400" height="840" loading="lazy" alt="The Skin Workspace with five Skin Layers on a Head: Eyeliner Wing, Lipstick, Blush, Freckles and Base Tone"></a>
+        <figcaption>Five Skin Layers, Lipstick selected</figcaption>
+      </figure>
+    </div>
+
+    <div class="row">
+      <div class="words">
+        <div class="ws">Preview</div>
+        <h3>Test it before you upload</h3>
+        <p>Nothing in the Preview Workspace changes the mesh. It shows how the model holds up in poses, in clothes
+          and from a distance.</p>
+        <ul>
+          <li>Stress poses and animations: Deep squat, Arms overhead, Full twist, a walk.</li>
+          <li>Resident Shapes: the model as Residents with other shapes will see it.</li>
+          <li>Wear Test: six test garments, with poke-through shown in red.</li>
+          <li>LOD and Distance: which LOD a Resident sees from how far.</li>
+          <li>The Second Life Preview: light like Second Life's, with a sky and a ground.</li>
+        </ul>
+      </div>
+      <figure class="shot">
+        <a href="img/preview_neck_seam.png" title="Open the picture at full size"><img src="img/preview_neck_seam.png" width="1400" height="840" loading="lazy" alt="The Preview Workspace's Wear Test: a yellow turtleneck on the model, seen close at the neck"></a>
+        <figcaption>The Wear Test: the Turtleneck, close at the Neck Seam</figcaption>
+      </figure>
+    </div>
+
+    <div class="row flip">
+      <div class="words">
+        <div class="ws">Export</div>
+        <h3>Export one folder with everything</h3>
+        <p>The Export Check builds every LOD and checks the file against Second Life's rules before anything is
+          written. The Budget Bar shows how much of the limits each part uses while you work.</p>
+        <ul>
+          <li>Mesh files for each part, with their LODs and a physics shape.</li>
+          <li>A Starter Shape, so a Resident starts from your Live Slider values.</li>
+          <li>A Read Me with the upload steps and the credits.</li>
+          <li>A Dev Kit for each clothing maker, so clothes can be made to fit your Body.</li>
+        </ul>
+      </div>
+      <div class="folder" role="group" aria-label="What is in the export folder">
+        <div class="name">BodySL_v1_2026-11-27/</div>
+        <dl>
+          <dt>ReadMe.txt</dt><dd>Every file, where each part is worn, the upload steps, the credits</dd>
+          <dt>ExportCheck.txt</dt><dd>The Export Check results</dd>
+          <dt>mesh/</dt><dd>The .dae files: High, Medium, Low and Lowest LODs and a physics shape for each part</dd>
+          <dt>shape/</dt><dd>The Starter Shape</dd>
+          <dt>skin/</dt><dd>The Bakes on Mesh Output pictures</dd>
+          <dt>skin_pbr/</dt><dd>The PBR Output: a .gltf file per material, and its pictures</dd>
+          <dt>devkit/</dt><dd>The Dev Kits written with this export</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Bring your own Base</h3>
+        <p>Import a Body, a Head or a whole avatar from another tool as glTF or OBJ. Wrap fits the Stock Base onto
+          it, so it gains every Slider. Keep leaves your own topology and UVs unchanged.</p>
+      </div>
+      <div class="card">
+        <h3>No account, no sign-in</h3>
+        <p>BodySL works on your own computer. After the first start it needs the internet only to look for
+          updates.</p>
+      </div>
+      <div class="card">
+        <h3>It keeps itself up to date</h3>
+        <p>An installed BodySL looks for a newer version when it opens and asks before it installs one. An update
+          never touches your BodySL Files, exports, presets or settings.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="need">
+  <div class="wrap">
+    <div class="kicker">What you need</div>
+    <h2>A Windows PC and a Second Life account that may upload mesh</h2>
+    <dl class="need">
+      <dt>System</dt>
+      <dd><b>64-bit Windows.</b> Tried on Windows 11. BodySL also runs on Linux, but there is no Linux download yet.
+        macOS is not planned for this version.</dd>
+      <dt>Graphics card</dt>
+      <dd>Any card whose driver supports <b>DirectX 12</b>. No NVIDIA card is needed. BodySL picks the most capable
+        card by itself.</dd>
+      <dt>Screen</dt>
+      <dd>At least <b>1280 by 720</b> pixels after scaling: for example a 1366 by 768 laptop screen.</dd>
+      <dt>Internet</dt>
+      <dd>Once: the first start downloads the parts BodySL runs on, <b>about 110 MB</b>. After that, only to look for
+        updates.</dd>
+      <dt>Second Life</dt>
+      <dd>An account that is allowed to upload mesh, and the official viewer or Firestorm. Try your uploads on the
+        Beta grid (Aditi) first: uploads there cost nothing.</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <div class="kicker">Install</div>
+    <h2>Download, run the installer, start BodySL</h2>
+    <div class="install">
+      <ol class="steps">
+        <li><b>Download the installer</b>, <code data-file>BodySL-Setup-0.1.1.exe</code>.<br>
+          <a data-dl href="https://github.com/FireH2O/BodySL-updates/releases/download/v0.1.1/BodySL-Setup-0.1.1.exe">Download for Windows</a></li>
+        <li><b>Run it.</b> It installs BodySL for your Windows account only, so it never asks for an administrator
+          password.</li>
+        <li><b>Start BodySL.</b> The first start says <b>Preparing BodySL</b> while it downloads the parts it runs
+          on. This takes a few minutes and happens only once.</li>
+        <li><b>Press F1</b> for the manual. It opens inside BodySL, and chapter 9 has the upload steps.</li>
+      </ol>
+      <div>
+        <div class="box note">
+          <h3>Windows may warn you</h3>
+          <p>The installer isn't signed, so Windows may warn about an unknown publisher. If it shows
+            "Windows protected your PC", choose <b>More info</b>, then <b>Run anyway</b>.</p>
+        </div>
+        <div class="box" id="hashbox">
+          <h3>Check your download</h3>
+          <p>The installer's SHA-256 is:</p>
+          <span class="hash" id="sha">1658ea63b98690c49c6efe897179cb4bd53ca6d567f0e70c0876ff4299739add</span>
+          <p>In PowerShell, <code>Get-FileHash <span data-file>BodySL-Setup-0.1.1.exe</span></code> must show the same.</p>
+        </div>
+        <div class="box">
+          <h3>To remove BodySL</h3>
+          <p>Use <b>Settings</b> &gt; <b>Apps</b> in Windows. Your BodySL Files, exports, presets and settings stay
+            where they are.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="box note" style="margin-top: 36px">
+      <h3>This is an early release. What is not checked yet:</h3>
+      <ul>
+        <li>Nobody has uploaded a BodySL export to Second Life yet, so the manual's upload steps are untested.</li>
+        <li>BodySL has been tried on two computers: Linux with an NVIDIA graphics card, and one Windows 11 laptop
+          with Intel graphics.</li>
+        <li>On some Windows PCs the update check can fail with a message about the update page, although the
+          internet works. Nothing unsafe happens. Until this is fixed, download the newest installer here and
+          install it over the old one: close BodySL first.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h3>Licence</h3>
+        <p>BodySL is closed-source software. Its licence and the notices of the parts made by others come with the
+          app: <b>Help</b> &gt; <b>Licence</b> and <b>Help</b> &gt; <b>Third-party notices</b>.</p>
+        <p>What you make with BodySL is yours. One credit must stay with what you sell or share. BodySL writes it
+          into every export's Read Me.</p>
+      </div>
+      <div>
+        <h3>Credits</h3>
+        <p>Skin weights and UV layout derived from the Maxine mesh avatar (MaxineV1Draft1.9) by Ada Radius,
+          RuthAndRoth Max project, <a href="https://github.com/RuthAndRoth/Max">https://github.com/RuthAndRoth/Max</a>,
+          CC-BY-4.0.</p>
+        <p>The Stock Bases' shape comes from MakeHuman's assets, which are public domain (CC0).</p>
+      </div>
+    </div>
+    <p class="small">Second Life is a trademark of Linden Research, Inc. BodySL is not made, endorsed or supported by
+      Linden Research. Copyright © 2026 FireH2O.</p>
+  </div>
+</footer>
+
+<script>
+/* Show the newest release without a new build of this page: ask GitHub which installer is the latest.
+   When that fails (no script, no answer, an unexpected reply) the page keeps what it was built with. */
+(function () {
+  var REPO = "https://github.com/FireH2O/BodySL-updates/releases/download/";
+  var API = "https://api.github.com/repos/FireH2O/BodySL-updates/releases/latest";
+  var BUILT = "0.1.1";
+  function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
+  if (!window.fetch) return;
+  fetch(API, { headers: { Accept: "application/vnd.github+json" } })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (rel) {
+      if (!rel || !Array.isArray(rel.assets)) return;
+      var version = String(rel.tag_name || "").replace(/^v/, "");
+      if (!/^\d+(\.\d+){1,3}$/.test(version)) return;
+      var file = rel.assets.filter(function (a) { return a.name === "BodySL-Setup-" + version + ".exe"; })[0];
+      if (!file || String(file.browser_download_url).indexOf(REPO) !== 0) return;
+      each("[data-dl]", function (a) { a.href = file.browser_download_url; });
+      each("[data-version]", function (e) { e.textContent = version; });
+      each("[data-file]", function (e) { e.textContent = file.name; });
+      if (file.size > 0) {
+        each("[data-size]", function (e) { e.textContent = (file.size / 1e6).toFixed(1) + " MB"; });
+        each("[data-size-wrap]", function (e) { e.hidden = false; });
+      }
+      var day = new Date(rel.published_at);
+      if (!isNaN(day)) {
+        each("[data-date]", function (e) {
+          e.textContent = " · " + day.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+        });
+      }
+      /* The checksum and the notes this page was built with belong to BUILT only. */
+      var newer = version !== BUILT;
+      var sha = /^sha256:([0-9a-f]{64})$/.exec(String(file.digest || ""));
+      if (sha) document.getElementById("sha").textContent = sha[1];
+      if (sha || newer) document.getElementById("hashbox").hidden = !sha;
+      var notes = String(rel.body || "").trim();
+      if (notes) document.getElementById("notes").textContent = notes;
+      if (notes || newer) document.getElementById("new").hidden = !notes;
+    })
+    .catch(function () {});
+})();
+</script>
+</body>
+</html>
