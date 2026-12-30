@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>BodySL: make mesh Bodies and Heads for Second Life</title>
-<meta name="description" content="BodySL is a character-creation app for Second Life Creators. Shape a Body and Head with Sliders, give them a Skin, test them, and export everything the Second Life uploader needs.">
+<title>BodySL: make characters for any 3D game</title>
+<meta name="description" content="BodySL is a free character maker for 3D games. Shape people, crowds and animals with Sliders, give them skin, hair, clothes and animations, and export them as glTF.">
 <meta property="og:title" content="BodySL">
-<meta property="og:description" content="Make your own rigged mesh Bodies and Heads for Second Life.">
+<meta property="og:description" content="Make people, crowds and animals for any 3D game.">
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="icon.png">
@@ -175,11 +175,11 @@ footer .small { margin-top: 36px; color: var(--faint); font-size: 14px; }
   <div class="wrap">
     <a class="brand" href="#top"><img src="icon.png" alt="" width="30" height="30">BodySL</a>
     <nav aria-label="On this page">
-      <a href="#workspaces">What it does</a>
+      <a href="#does">What it does</a>
       <a href="#need">What you need</a>
       <a href="#install">Install</a>
     </nav>
-    <a class="btn" data-dl href="https://github.com/FireH2O/BodySL-updates/releases/download/v0.1.1/BodySL-Setup-0.1.1.exe">Download</a>
+    <a class="btn" data-dl href="https://github.com/FireH2O/BodySL-updates/releases/download/v0.2.0/BodySL-Setup-0.2.0.exe">Download</a>
   </div>
 </header>
 
@@ -187,50 +187,47 @@ footer .small { margin-top: 36px; color: var(--faint); font-size: 14px; }
 
 <div class="hero">
   <div class="wrap">
-    <div class="eyebrow">For Second Life Creators <span class="chip">Early release</span></div>
-    <h1>Make your own mesh Bodies and Heads for Second Life</h1>
-    <p class="lead">Shape them with Sliders, give them a Skin, test them in poses and with clothes, then export
-      everything the Second Life uploader needs. It all runs on your own computer.</p>
+    <div class="eyebrow">Free to use <span class="chip">Early release</span></div>
+    <h1>Make characters for any 3D game</h1>
+    <p class="lead">Shape people, crowds and animals with Sliders, give them skin, hair, clothes and movement, then
+      export one file your game can open. It all runs on your own computer.</p>
     <div class="get">
-      <a class="btn" data-dl href="https://github.com/FireH2O/BodySL-updates/releases/download/v0.1.1/BodySL-Setup-0.1.1.exe">
+      <a class="btn" data-dl href="https://github.com/FireH2O/BodySL-updates/releases/download/v0.2.0/BodySL-Setup-0.2.0.exe">
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 9 10 13.5 14.5 9M4 17h12"/></svg>
         Download for Windows
       </a>
-      <p class="meta">Version <span data-version>0.1.1</span><span data-size-wrap> · <span data-size>49.5 MB</span></span><span data-date></span> · 64-bit Windows ·
-        <a href="https://github.com/FireH2O/BodySL-updates/releases">all versions</a></p>
-      <p class="new" id="new"><b>New in <span data-version>0.1.1</span>:</b> <span id="notes">Sculpt your own Custom Sliders in the Shape Workspace: six brushes, Mirror, a mask, and Freeze to Slider.</span></p>
+      <p class="meta">Version <span data-version>0.2.0</span><span data-size-wrap> · <span data-size>52.5 MB</span></span><span data-date></span> · 64-bit Windows</p>
+      <p class="new" id="new"><b>New in <span data-version>0.2.0</span>:</b> <span id="notes">A new BodySL: people, crowds and animals for any 3D game, exported as glTF. Files from 0.1 don&#x27;t open in it.</span></p>
     </div>
     <figure class="shot">
-      <img src="img/skin_hair.png" width="1400" height="840" alt="The BodySL window in the Skin Workspace: a Head with eyebrows, stubble and lip colour, the Skin Layers on the left and the layer's settings on the right">
+      <img src="img/shape_garments.png" width="1400" height="840" alt="The BodySL window in the Shape Workspace: a dressed person in the centre, the Categories on the left and the Sliders on the right">
     </figure>
   </div>
 </div>
 
-<section id="workspaces">
+<section id="does">
   <div class="wrap">
     <div class="kicker">What it does</div>
-    <h2>Four Workspaces, from a Stock Base to the upload folder</h2>
-    <p class="sub">Every Body and Head starts from a Stock Base that is already rigged to Second Life's Bento
-      skeleton and within Second Life's limits. You make a Body, a Head, or a Body Set: both together, with the
-      Neck Seam between them kept matched.</p>
+    <h2>From a Stock Base to a file your game can open</h2>
+    <p class="sub">Start from a ready person or animal, or bring your own mesh. Every person has the same 85 bones with
+      the same names, so one animation fits them all.</p>
 
     <div class="row">
       <div class="words">
         <div class="ws">Shape</div>
-        <h3>Shape it with Sliders</h3>
-        <p>Pick a Category, or click its Region on the model, and move the Sliders. There are two Stock Bodies,
-          Feminine and Masculine, and one Stock Head.</p>
+        <h3>Shape a person with Sliders</h3>
+        <p>Click a part of the model and move its Sliders. The bones follow: make someone taller and the knees move up
+          too.</p>
         <ul>
-          <li>Baked Sliders are part of the mesh. Live Sliders are Second Life's own shape sliders, so a Resident
-            can still change them.</li>
-          <li>Three Foot Variants for every Body: Flat, Mid and High.</li>
-          <li>Sculpt your own Custom Sliders: six brushes, Mirror, a mask, and Freeze to Slider.</li>
-          <li>Keep what you like as Looks and Part Presets.</li>
+          <li>Two Stock Bodies, Feminine and Masculine, and one Head that blends between them.</li>
+          <li>Mesh hair with styles, colour and length.</li>
+          <li>Load clothes you own; BodySL fits them and they follow the shape.</li>
+          <li>Sculpt your own Custom Sliders with six brushes.</li>
         </ul>
       </div>
       <figure class="shot">
-        <a href="img/shape_sculpt.png" title="Open the picture at full size"><img src="img/shape_sculpt.png" width="1400" height="840" loading="lazy" alt="The Shape Workspace while sculpting a Custom Slider on the Head: the brush ring on one cheek and its mirror twin on the other"></a>
-        <figcaption>Sculpting a Custom Slider on the Head, with Mirror on</figcaption>
+        <a href="img/shape_hair.png" title="Open the picture at full size"><img src="img/shape_hair.png" width="1400" height="840" loading="lazy" alt="The Shape Workspace with a Head wearing mesh hair, and the Hair settings"></a>
+        <figcaption>Mesh hair on a Head</figcaption>
       </figure>
     </div>
 
@@ -238,74 +235,96 @@ footer .small { margin-top: 36px; color: var(--faint); font-size: 14px; }
       <div class="words">
         <div class="ws">Skin</div>
         <h3>Build the Skin in layers</h3>
-        <p>A Skin is a stack of Skin Layers. Add one from its presets, change its settings, and paint where it
-          shows.</p>
+        <p>A Skin is a stack of layers. Add one from its presets, change its settings, and paint where it shows.</p>
         <ul>
-          <li>Six Layer Types: Base Tone, Detail, Makeup, Paint, Image and Hair.</li>
-          <li>40 Base Tone Swatches, from Porcelain to Espresso.</li>
+          <li>40 skin tones, freckles, pores, veins, makeup, eyes and lashes.</li>
           <li>Paint on the model itself: a scar, a birthmark, a tattoo.</li>
-          <li>Hair for eyebrows, stubble and the body, with a Comb for its direction.</li>
-          <li>Two Skin Outputs: Bakes on Mesh and PBR.</li>
+          <li>Put your own picture on the skin and move it like a sticker.</li>
+          <li>Wrinkles that show only when the face moves.</li>
         </ul>
       </div>
       <figure class="shot">
-        <a href="img/skin_workspace.png" title="Open the picture at full size"><img src="img/skin_workspace.png" width="1400" height="840" loading="lazy" alt="The Skin Workspace with five Skin Layers on a Head: Eyeliner Wing, Lipstick, Blush, Freckles and Base Tone"></a>
-        <figcaption>Five Skin Layers, Lipstick selected</figcaption>
+        <a href="img/skin_workspace.png" title="Open the picture at full size"><img src="img/skin_workspace.png" width="1400" height="840" loading="lazy" alt="The Skin Workspace: a stack of Skin Layers on a Head, with Lipstick selected"></a>
+        <figcaption>The Skin Layers, with Lipstick selected</figcaption>
       </figure>
     </div>
 
     <div class="row">
       <div class="words">
         <div class="ws">Preview</div>
-        <h3>Test it before you upload</h3>
-        <p>Nothing in the Preview Workspace changes the mesh. It shows how the model holds up in poses, in clothes
-          and from a distance.</p>
+        <h3>Make it move and talk</h3>
+        <p>Every Head has 15 mouth shapes for talking and 12 for the eyes and expression, ready for your game's voice
+          lines.</p>
         <ul>
-          <li>Stress poses and animations: Deep squat, Arms overhead, Full twist, a walk.</li>
-          <li>Resident Shapes: the model as Residents with other shapes will see it.</li>
-          <li>Wear Test: six test garments, with poke-through shown in red.</li>
-          <li>LOD and Distance: which LOD a Resident sees from how far.</li>
-          <li>The Second Life Preview: light like Second Life's, with a sky and a ground.</li>
+          <li>Six animations come with it: Idle, Walk, Run, Sit, Sit Down and Stand Up.</li>
+          <li>Load your own from glTF or BVH files. The bone names of VRM, Mixamo and Unreal are known.</li>
+          <li>Type a line in English or Thai and see how this face says it.</li>
         </ul>
       </div>
       <figure class="shot">
-        <a href="img/preview_neck_seam.png" title="Open the picture at full size"><img src="img/preview_neck_seam.png" width="1400" height="840" loading="lazy" alt="The Preview Workspace's Wear Test: a yellow turtleneck on the model, seen close at the neck"></a>
-        <figcaption>The Wear Test: the Turtleneck, close at the Neck Seam</figcaption>
+        <a href="img/preview_face.png" title="Open the picture at full size"><img src="img/preview_face.png" width="1400" height="840" loading="lazy" alt="The Preview Workspace: a face with an expression, and one slider for each Face Shape"></a>
+        <figcaption>Say a line, and the Expression sliders</figcaption>
+      </figure>
+    </div>
+
+    <div class="row flip">
+      <div class="words">
+        <div class="ws">Crowd</div>
+        <h3>Fill a village</h3>
+        <p>Set the ranges and BodySL makes up to 60 different people from one character. Keep the ones you like, reroll
+          the rest, and export them all at once.</p>
+        <ul>
+          <li>Faces, bodies, skin tones, hair and clothes all vary.</li>
+          <li>The same Seed gives the same people again.</li>
+        </ul>
+      </div>
+      <figure class="shot">
+        <a href="img/crowd.png" title="Open the picture at full size"><img src="img/crowd.png" width="1400" height="840" loading="lazy" alt="The Crowd Workspace: twelve different people made from one character"></a>
+        <figcaption>Twelve people made from one character</figcaption>
+      </figure>
+    </div>
+
+    <div class="row">
+      <div class="words">
+        <div class="ws">Creatures</div>
+        <h3>Animals, or anything with bones</h3>
+        <p>Start from a ready animal, or import a mesh of your own: BodySL finds the joints and computes the weights, and
+          marks what it isn't sure of.</p>
+        <ul>
+          <li>Four legs, a bird and a snake, with 21 Looks from a cat to a cobra.</li>
+          <li>Coats with patterns, and animations such as Trot, Gallop, Fly and Crawl.</li>
+          <li>Ogres, goblins and elves are people past human limits: they still talk and wear clothes.</li>
+        </ul>
+      </div>
+      <figure class="shot">
+        <a href="img/creature_coat.png" title="Open the picture at full size"><img src="img/creature_coat.png" width="1400" height="840" loading="lazy" alt="A ready four-legged animal with its Looks and the settings of its Coat"></a>
+        <figcaption>A ready animal with its Looks and its Coat</figcaption>
       </figure>
     </div>
 
     <div class="row flip">
       <div class="words">
         <div class="ws">Export</div>
-        <h3>Export one folder with everything</h3>
-        <p>The Export Check builds every LOD and checks the file against Second Life's rules before anything is
-          written. The Budget Bar shows how much of the limits each part uses while you work.</p>
-        <ul>
-          <li>Mesh files for each part, with their LODs and a physics shape.</li>
-          <li>A Starter Shape, so a Resident starts from your Live Slider values.</li>
-          <li>A Read Me with the upload steps and the credits.</li>
-          <li>A Dev Kit for each clothing maker, so clothes can be made to fit your Body.</li>
-        </ul>
+        <h3>One glTF file per character</h3>
+        <p>Mesh, skin, bones, Face Shapes and animations in one <code>.glb</code>. BodySL's own checks open the files in
+          three.js, Blender 5.1 and Godot 4.7. Other programs that read glTF should work but have not been tried.</p>
       </div>
-      <div class="folder" role="group" aria-label="What is in the export folder">
-        <div class="name">BodySL_v1_2026-11-27/</div>
+      <div class="folder" role="group" aria-label="What an export holds">
+        <div class="name">Your character's folder</div>
         <dl>
-          <dt>ReadMe.txt</dt><dd>Every file, where each part is worn, the upload steps, the credits</dd>
-          <dt>ExportCheck.txt</dt><dd>The Export Check results</dd>
-          <dt>mesh/</dt><dd>The .dae files: High, Medium, Low and Lowest LODs and a physics shape for each part</dd>
-          <dt>shape/</dt><dd>The Starter Shape</dd>
-          <dt>skin/</dt><dd>The Bakes on Mesh Output pictures</dd>
-          <dt>skin_pbr/</dt><dd>The PBR Output: a .gltf file per material, and its pictures</dd>
-          <dt>devkit/</dt><dd>The Dev Kits written with this export</dd>
+          <dt>High</dt><dd>For close-ups, with textures up to 4096 pixels</dd>
+          <dt>Medium</dt><dd>For usual play and phones</dd>
+          <dt>Low</dt><dd>For people far away</dd>
+          <dt>Creator File</dt><dd>Optional, for three.js: the Sliders still move inside your game</dd>
+          <dt>ReadMe.txt</dt><dd>Every bone, Face Shape and walking speed by name</dd>
         </dl>
       </div>
     </div>
 
     <div class="cards">
       <div class="card">
-        <h3>Bring your own Base</h3>
-        <p>Import a Body, a Head or a whole avatar from another tool as glTF or OBJ. Wrap fits the Stock Base onto
-          it, so it gains every Slider. Keep leaves your own topology and UVs unchanged.</p>
+        <h3>What you make is yours</h3>
+        <p>Use your characters in any game, also one you sell. You owe nothing and no credit is needed.</p>
       </div>
       <div class="card">
         <h3>No account, no sign-in</h3>
@@ -314,8 +333,7 @@ footer .small { margin-top: 36px; color: var(--faint); font-size: 14px; }
       </div>
       <div class="card">
         <h3>It keeps itself up to date</h3>
-        <p>An installed BodySL looks for a newer version when it opens and asks before it installs one. An update
-          never touches your BodySL Files, exports, presets or settings.</p>
+        <p>An installed BodySL looks for a newer version when it opens and asks before it installs one.</p>
       </div>
     </div>
   </div>
@@ -324,22 +342,17 @@ footer .small { margin-top: 36px; color: var(--faint); font-size: 14px; }
 <section id="need">
   <div class="wrap">
     <div class="kicker">What you need</div>
-    <h2>A Windows PC and a Second Life account that may upload mesh</h2>
+    <h2>A 64-bit Windows PC</h2>
     <dl class="need">
       <dt>System</dt>
-      <dd><b>64-bit Windows.</b> Tried on Windows 11. BodySL also runs on Linux, but there is no Linux download yet.
-        macOS is not planned for this version.</dd>
+      <dd><b>64-bit Windows.</b> BodySL also runs on Linux, but there is no Linux download yet. macOS is not planned for
+        this version.</dd>
       <dt>Graphics card</dt>
-      <dd>Any card whose driver supports <b>DirectX 12</b>. No NVIDIA card is needed. BodySL picks the most capable
-        card by itself.</dd>
+      <dd>Any card whose driver supports <b>DirectX 12</b>. No NVIDIA card is needed.</dd>
       <dt>Screen</dt>
       <dd>At least <b>1280 by 720</b> pixels after scaling: for example a 1366 by 768 laptop screen.</dd>
       <dt>Internet</dt>
-      <dd>Once: the first start downloads the parts BodySL runs on, <b>about 110 MB</b>. After that, only to look for
-        updates.</dd>
-      <dt>Second Life</dt>
-      <dd>An account that is allowed to upload mesh, and the official viewer or Firestorm. Try your uploads on the
-        Beta grid (Aditi) first: uploads there cost nothing.</dd>
+      <dd>Once: the first start downloads the parts BodySL runs on, <b>about 110 MB</b>.</dd>
     </dl>
   </div>
 </section>
@@ -350,13 +363,13 @@ footer .small { margin-top: 36px; color: var(--faint); font-size: 14px; }
     <h2>Download, run the installer, start BodySL</h2>
     <div class="install">
       <ol class="steps">
-        <li><b>Download the installer</b>, <code data-file>BodySL-Setup-0.1.1.exe</code>.<br>
-          <a data-dl href="https://github.com/FireH2O/BodySL-updates/releases/download/v0.1.1/BodySL-Setup-0.1.1.exe">Download for Windows</a></li>
+        <li><b>Download the installer</b>, <code data-file>BodySL-Setup-0.2.0.exe</code>.<br>
+          <a data-dl href="https://github.com/FireH2O/BodySL-updates/releases/download/v0.2.0/BodySL-Setup-0.2.0.exe">Download for Windows</a></li>
         <li><b>Run it.</b> It installs BodySL for your Windows account only, so it never asks for an administrator
           password.</li>
         <li><b>Start BodySL.</b> The first start says <b>Preparing BodySL</b> while it downloads the parts it runs
           on. This takes a few minutes and happens only once.</li>
-        <li><b>Press F1</b> for the manual. It opens inside BodySL, and chapter 9 has the upload steps.</li>
+        <li><b>Press F1</b> for the manual. It opens inside BodySL.</li>
       </ol>
       <div>
         <div class="box note">
@@ -367,8 +380,8 @@ footer .small { margin-top: 36px; color: var(--faint); font-size: 14px; }
         <div class="box" id="hashbox">
           <h3>Check your download</h3>
           <p>The installer's SHA-256 is:</p>
-          <span class="hash" id="sha">1658ea63b98690c49c6efe897179cb4bd53ca6d567f0e70c0876ff4299739add</span>
-          <p>In PowerShell, <code>Get-FileHash <span data-file>BodySL-Setup-0.1.1.exe</span></code> must show the same.</p>
+          <span class="hash" id="sha">4fec2718035384944d1905f72fcdaf387c075a2ff1460d58732ededcfb042e4a</span>
+          <p>In PowerShell, <code>Get-FileHash <span data-file>BodySL-Setup-0.2.0.exe</span></code> must show the same.</p>
         </div>
         <div class="box">
           <h3>To remove BodySL</h3>
@@ -379,14 +392,14 @@ footer .small { margin-top: 36px; color: var(--faint); font-size: 14px; }
     </div>
 
     <div class="box note" style="margin-top: 36px">
-      <h3>This is an early release. What is not checked yet:</h3>
+      <h3>This is an early release. What to know:</h3>
       <ul>
-        <li>Nobody has uploaded a BodySL export to Second Life yet, so the manual's upload steps are untested.</li>
-        <li>BodySL has been tried on two computers: Linux with an NVIDIA graphics card, and one Windows 11 laptop
-          with Intel graphics.</li>
+        <li>Files and presets from BodySL 0.1 don't open in 0.2. If you still need them, stay on 0.1.1: installing
+          0.2 replaces it. BodySL never changes those files.</li>
+        <li>Unity and Unreal have not been tried.</li>
         <li>On some Windows PCs the update check can fail with a message about the update page, although the
-          internet works. Nothing unsafe happens. Until this is fixed, download the newest installer here and
-          install it over the old one: close BodySL first.</li>
+          internet works. Nothing unsafe happens. Then download the newest installer here and install it over the old
+          one: close BodySL first.</li>
       </ul>
     </div>
   </div>
@@ -399,21 +412,17 @@ footer .small { margin-top: 36px; color: var(--faint); font-size: 14px; }
     <div class="cols">
       <div>
         <h3>Licence</h3>
-        <p>BodySL is closed-source software. Its licence and the notices of the parts made by others come with the
-          app: <b>Help</b> &gt; <b>Licence</b> and <b>Help</b> &gt; <b>Third-party notices</b>.</p>
-        <p>What you make with BodySL is yours. One credit must stay with what you sell or share. BodySL writes it
-          into every export's Read Me.</p>
+        <p>BodySL is free to use, for private and for paid work. It is not open source: please share the link to this
+          page, not a copy of the app. The whole licence comes with it, under <b>Help</b> &gt; <b>Licence</b>.</p>
       </div>
       <div>
         <h3>Credits</h3>
-        <p>Skin weights and UV layout derived from the Maxine mesh avatar (MaxineV1Draft1.9) by Ada Radius,
-          RuthAndRoth Max project, <a href="https://github.com/RuthAndRoth/Max">https://github.com/RuthAndRoth/Max</a>,
-          CC-BY-4.0.</p>
-        <p>The Stock Bases' shape comes from MakeHuman's assets, which are public domain (CC0).</p>
+        <p>The Stock Bases are made from MakeHuman's assets, which are public domain (CC0). The parts made by others are
+          listed under <b>Help</b> &gt; <b>Third-party notices</b>.</p>
       </div>
     </div>
-    <p class="small">Second Life is a trademark of Linden Research, Inc. BodySL is not made, endorsed or supported by
-      Linden Research. Copyright © 2026 FireH2O.</p>
+    <p class="small">Copyright © 2026 FireH2O. three.js, Blender, Godot, Mixamo, Unreal and Unity belong to their own
+      makers, who don't make, endorse or support BodySL.</p>
   </div>
 </footer>
 
@@ -423,7 +432,7 @@ footer .small { margin-top: 36px; color: var(--faint); font-size: 14px; }
 (function () {
   var REPO = "https://github.com/FireH2O/BodySL-updates/releases/download/";
   var API = "https://api.github.com/repos/FireH2O/BodySL-updates/releases/latest";
-  var BUILT = "0.1.1";
+  var BUILT = "0.2.0";
   function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
   if (!window.fetch) return;
   fetch(API, { headers: { Accept: "application/vnd.github+json" } })
